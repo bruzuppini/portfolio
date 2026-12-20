@@ -1,81 +1,69 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-
-   <!-- Fontes do Google -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Fonte do Google - Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-    
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="author" content="Bruna Zuppini">
-    <meta name="description"
-        content="Portfólio da Bruna Zuppini, desenvolvedora Full Stack especializada em criar experiências digitais incríveis. Conheça meus projetos e entre em contato.">
-    <meta name="robots" content="index, follow">
-
-    <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
-
-    <!-- Link para a Folha de Estilo da Página - CSS -->
-    <link rel="stylesheet" href="./assets/css/style.css">
-
-    <title>Portfólio Bruna Zuppini</title>
-
-    
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e0f0c">
+  <script>(function(){var r=document.documentElement;r.classList.add("js");var t="dark";try{t=localStorage.getItem("tema")||"dark";}catch(e){}r.dataset.theme=t;if(matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("calm");})();</script>
+  <title>Mensagem enviada | Bruna Zuppini</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
+<body class="ok">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">bz</span>Bruna Zuppini</a>
+      <div class="tools">
+        <button type="button" class="iconbtn" id="theme" aria-label="Alternar tema claro e escuro">Modo claro</button>
+      </div>
+    </div>
+  </header>
 
-<body>
+  <main class="ok-main">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="ok-card">
+      <button type="button" class="check" id="check" aria-label="Soltar confete">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring" cx="60" cy="60" r="54"/>
+          <path class="tick" d="M38 62 L54 78 L84 44"/>
+        </svg>
+      </button>
+      <p class="eyebrow" style="justify-content:center">200 OK · tudo certo</p>
+      <h1>Mensagem <em>enviada.</em></h1>
+      <p class="lead">Obrigada pelo contato! Recebi sua mensagem e respondo no e-mail que você informou assim que possível.</p>
 
-    <!-- Cabeçalho da Página (header) -->
-    <header>
-        <div class="menu-content">
-            <a href="index.html" id="titulo">Portfólio</a>
-
-            <nav>
-                <ul class="menu-list">
-                    <li><a href="index.html#hero">Início</a></li>
-                    <li><a href="index.html#about">Sobre</a></li>
-                    <li><a href="index.html#projects">Projetos</a></li>
-                    <li><a href="index.html#contact">Contato</a></li>
-                </ul>
-            </nav>
+      <div class="log" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">
+          <span class="ln"><span class="p">$</span> enviar --mensagem</span>
+          <span class="ln"><span class="y">✔</span> campos validados</span>
+          <span class="ln"><span class="y">✔</span> mensagem entregue</span>
+          <span class="ln"><span class="y">✔</span> bruna foi avisada</span>
         </div>
-    </header>
+      </div>
 
-    <!-- Seção Principal da Página (main) -->
-    <main>
+      <div class="actions">
+        <a class="btn primary" href="./index.html">Voltar ao portfólio <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="./index.html#projetos">Ver os projetos</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/brunazuppini/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="small">Dica: clique no check para soltar mais confete.</p>
+    </div>
+  </main>
 
-        <!-- Mensagem de sucesso -->
-         <section class="sucess-container">
-            <article class="sucess-content">
-                
-                <figure class="sucess-icon">
-                    <img src="assets/img/success.svg" alt="Ilustração de Sucesso" class="float-animation" width="200">
-                </figure>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <footer>
+    <div class="wrap">
+      <div>Bruna Zuppini, 2026.</div>
+      <div class="sig">feito à mão, sem frameworks</div>
+    </div>
+  </footer>
 
-                <h1>E-mail enviado com Sucesso!</h1>
-                <h2>Obrigado por entrar em contato. <br> Em breve, responderei sua mensagem.</h2>
-
-                <a class="botao" href="index.html">Voltar para o Início</a>
-                
-            </article>
-         </section>
-    </main>
-
-    <!-- Rodapé da Página (footer) -->
-    <footer>
-
-        Desenvolvido por Bruna Zuppini | 2026
-        
-    </footer>
-
+  <script src="./assets/js/fx.js"></script>
+  <script src="./assets/js/sucess.js"></script>
 </body>
-
 </html>
