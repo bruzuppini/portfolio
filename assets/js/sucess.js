@@ -1,7 +1,14 @@
-/* Página de sucesso: confete em canvas. */
+/* Página de sucesso: log que aparece linha a linha + confete em canvas. */
 (function () {
   "use strict";
   var FX = window.FX;
+
+  /* log estilo terminal */
+  var lines = document.querySelectorAll(".log .ln");
+  lines.forEach(function (ln, i) {
+    if (FX.isCalm()) { ln.classList.add("on"); return; }
+    setTimeout(function () { ln.classList.add("on"); }, 1100 + i * 520);
+  });
 
   /* confete */
   var cv = document.getElementById("confetti");
@@ -60,10 +67,12 @@
     var r = check.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, n, Math.PI * 1.25);
   }
-  check.addEventListener("click", function () { fromCheck(90); });
+  check.addEventListener("click", function () { fromCheck(110); });
 
   /* a primeira explosão acontece quando o check termina de ser desenhado */
   setTimeout(function () {
-    fromCheck(110);
+    fromCheck(150);
+    burst(innerWidth * 0.12, innerHeight * 0.95, 60, Math.PI * 0.5);
+    burst(innerWidth * 0.88, innerHeight * 0.95, 60, Math.PI * 0.5);
   }, 1300);
 })();
