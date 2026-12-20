@@ -83,7 +83,7 @@
       chars.forEach(function (c) {
         var r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         var d = Math.sqrt((cx - px) * (cx - px) + (cy - py) * (cy - py)), t = clamp(1 - d / 260, 0, 1);
-        c.style.fontVariationSettings = "'opsz' 96, 'wght' " + Math.round(420 + t * 380) + ", 'wdth' " + Math.round(88 + t * 12);
+        c.style.fontVariationSettings = "'wght' " + Math.round(380 + t * 420);
       });
     }
     addEventListener("pointermove", function (e) {
@@ -177,6 +177,140 @@
       ds[0].parentNode.insertBefore(box, ds[0]); ds.forEach(function (d) { d.remove(); }); pick(0);
     });
   })();
+
+
+  /* ---------- títulos sobem letra por letra ---------- */
+  document.querySelectorAll(".sec-head h2").forEach(function (h2) {
+    var label = h2.textContent.trim(), i = 0;
+    h2.setAttribute("aria-label", label);
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          n.textContent.split("").forEach(function (ch) {
+            var s = document.createElement("span"); s.className = "hc"; s.setAttribute("aria-hidden", "true");
+            s.style.setProperty("--i", i++); s.textContent = ch === " " ? "\u00a0" : ch; f.appendChild(s);
+          });
+          n.parentNode.replaceChild(f, n);
+        } else if (n.nodeType === 1) split(n);
+      });
+    })(h2);
+  });
+
+  /* ---------- estrelinhas à deriva no hero ---------- */
+  (function () {
+    var hs = document.querySelector(".hero-sec");
+    if (!hs) return;
+    var cols = ["var(--accent)", "var(--accent-3)", "var(--accent-2)"];
+    for (var i = 0; i < 7; i++) {
+      var s = document.createElement("span"); s.className = "spark"; s.setAttribute("aria-hidden", "true"); s.textContent = "✦";
+      s.style.cssText = "left:" + (4 + Math.random() * 88).toFixed(0) + "%;top:" + (8 + Math.random() * 78).toFixed(0) + "%;font-size:" + (14 + Math.random() * 26).toFixed(0) + "px;color:" + cols[i % 3] +
+        ";--t:" + (7 + Math.random() * 7).toFixed(1) + "s;--dx:" + (Math.random() * 60 - 30).toFixed(0) + "px;--dy:" + (-20 - Math.random() * 40).toFixed(0) + "px;animation-delay:-" + (Math.random() * 8).toFixed(1) + "s";
+      hs.appendChild(s);
+    }
+  })();
+
+  /* ---------- confete ao clicar ---------- */
+  (function () {
+    var cv = document.createElement("canvas"); cv.id = "burst"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2), parts = [], raf = 0;
+    function size() { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener("resize", size);
+    function loop() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      parts = parts.filter(function (p) { return p.life > 0; });
+      parts.forEach(function (p) {
+        p.vy += 0.16; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.022;
+        ctx.save(); ctx.globalAlpha = Math.max(p.life, 0); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+        if (p.sq) ctx.fillRect(-p.s, -p.s / 2, p.s * 2, p.s); else { ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.2832); ctx.fill(); }
+        ctx.restore();
+      });
+      raf = parts.length ? requestAnimationFrame(loop) : 0;
+      if (!raf) ctx.clearRect(0, 0, innerWidth, innerHeight);
+    }
+    addEventListener("pointerdown", function (e) {
+      if (FX.isCalm() || (e.target.closest && e.target.closest("input, textarea, select, dialog"))) return;
+      var s = getComputedStyle(root), cs = ["--accent", "--accent-2", "--accent-3", "--ink"].map(function (v) { return s.getPropertyValue(v).trim(); });
+      for (var i = 0; i < 18; i++) {
+        var a = Math.random() * 6.2832, v = 2 + Math.random() * 5;
+        parts.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, s: 2.5 + Math.random() * 3.5, c: cs[i % 4], rot: Math.random() * 6, vr: Math.random() * 0.4 - 0.2, life: 1, sq: i % 3 === 0 });
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+  })();
+
+
+  /* ---------- palavra que rola no hero ---------- */
+  (function () {
+    var roller = document.querySelector(".roller"), rl = roller && roller.querySelector(".rl");
+    if (!rl) return;
+    var first = rl.firstElementChild, words = rl.children.length, i = 0;
+    rl.appendChild(first.cloneNode(true));
+    function setW(k) { roller.style.width = rl.children[k].getBoundingClientRect().width + "px"; }
+    setW(0);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setW(i); });
+    addEventListener("resize", function () { setW(i); });
+    setInterval(function () {
+      if (FX.isCalm()) return;
+      i++; rl.style.transform = "translateY(" + (-i * 1.6) + "em)"; setW(i % words);
+      if (i === words) setTimeout(function () { rl.style.transition = "none"; rl.style.transform = "none"; i = 0; void rl.offsetWidth; rl.style.transition = ""; }, 650);
+    }, 2200);
+  })();
+
+  /* ---------- foto inclina e o brilho segue o mouse ---------- */
+  (function () {
+    var art = document.querySelector(".art"), wrap = art && art.querySelector(".photo-wrap");
+    if (!wrap || !FX.fine) return;
+    addEventListener("pointermove", function (e) {
+      if (FX.isCalm()) return;
+      var r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      var near = Math.abs(x) < 1.2 && Math.abs(y) < 1.2;
+      wrap.style.setProperty("--ry", near ? (x * 9).toFixed(2) + "deg" : "0deg");
+      wrap.style.setProperty("--rx", near ? (-y * 9).toFixed(2) + "deg" : "0deg");
+      art.style.setProperty("--bx", clamp(x * 70, -90, 90).toFixed(0) + "px"); art.style.setProperty("--by", clamp(y * 70, -90, 90).toFixed(0) + "px");
+    }, { passive: true });
+  })();
+
+  /* ---------- títulos sobem letra por letra ---------- */
+  (function () {
+    document.querySelectorAll(".sec-head h2").forEach(function (h) {
+      var t = h.textContent.trim(), n = 0; h.setAttribute("aria-label", t); h.textContent = "";
+      t.split(" ").forEach(function (word, wi, arr) {
+        var w = document.createElement("span"); w.className = "hw"; w.setAttribute("aria-hidden", "true");
+        word.split("").forEach(function (c) { var s = document.createElement("span"); s.className = "hc"; s.style.setProperty("--i", n++); s.textContent = c; w.appendChild(s); });
+        h.appendChild(w); if (wi < arr.length - 1) h.appendChild(document.createTextNode(" "));
+      });
+    });
+  })();
+
+  /* ---------- parallax suave nas telas dos projetos ---------- */
+  (function () {
+    var imgs = document.querySelectorAll(".frame img"), tick = false;
+    if (!imgs.length) return;
+    function upd() {
+      tick = false;
+      imgs.forEach(function (im) {
+        var r = im.getBoundingClientRect(), p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        im.style.setProperty("--py", FX.isCalm() ? "0px" : clamp(p * -26, -16, 16).toFixed(1) + "px");
+      });
+    }
+    addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener("resize", upd); upd();
+  })();
+
+  /* ---------- faíscas ao clicar nos botões ---------- */
+  document.addEventListener("pointerdown", function (e) {
+    var b = e.target.closest && e.target.closest(".btn, .copy");
+    if (!b || FX.isCalm()) return;
+    var cols = ["var(--accent)", "var(--accent-2)", "var(--accent-3)"];
+    for (var k = 0; k < 9; k++) {
+      var s = document.createElement("i"), a = Math.random() * 6.283, d = 36 + Math.random() * 40;
+      s.className = "spk"; s.textContent = "✦"; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      s.style.setProperty("--r", (Math.random() * 360 - 180) + "deg"); s.style.setProperty("--c", cols[k % 3]);
+      document.body.appendChild(s); setTimeout(function (n) { n.remove(); }, 850, s);
+    }
+  });
 
   /* ---------- realce de sintaxe (TypeScript / JavaScript) ---------- */
   (function () {
