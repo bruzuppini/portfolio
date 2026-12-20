@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var FX = window.FX;
-  var CV = "./assets/Curriculo-Bruna-Zuppini-Bacchiega.pdf";
+  var CV = "https://drive.google.com/file/d/13ubZ3wvdzogV5_8rMwYcc7IOvsEllvwO/view?usp=sharing";
 
   /* ---------- formulário (validação) ---------- */
   (function () {
@@ -259,10 +259,4 @@
     else if (e.key === "Enter" && shown[cur]) { e.preventDefault(); go(shown[cur]); }
   });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-
-  /* recado para quem abre o console */
-  try {
-    console.log("%cOi! 👋 Curtiu o código?", "font:600 16px system-ui;color:#e9c46a");
-    console.log("Este portfólio é HTML, CSS e JavaScript puro. Vamos conversar: brunazuppini@gmail.com");
-  } catch (e) {}
 })();

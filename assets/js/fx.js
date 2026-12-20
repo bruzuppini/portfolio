@@ -17,7 +17,7 @@
   FX.setTheme = function (t) {
     root.dataset.theme = t;
     if (themeBtn) themeBtn.textContent = t === "dark" ? "Modo claro" : "Modo escuro";
-    if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#0e0f0c" : "#f6f1e5");
+    if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#0b0d0c" : "#efebe2");
     try { localStorage.setItem("tema", t); } catch (e) {}
     window.dispatchEvent(new Event("themechange"));
   };
@@ -99,7 +99,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var pts = [], w = 0, h = 0, raf = 0, visible = true;
     var mouse = { x: -999, y: -999 };
-    var colA = "#e9c46a", colB = "#9ab886";
+    var colA = "#ff5a47", colB = "#a9c4a4";
 
     function readColors() {
       var s = getComputedStyle(root);

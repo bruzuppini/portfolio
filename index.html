@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Bruna Zuppini Bacchiega">
   <meta name="description" content="Bruna Zuppini Bacchiega, desenvolvedora fullstack em Santo André (SP). Projetos com React, TypeScript, Node.js e NestJS, trajetória e contato.">
-  <meta name="theme-color" content="#0e0f0c">
+  <meta name="theme-color" content="#0b0d0c">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bruna Zuppini | Desenvolvedora fullstack">
   <meta property="og:description" content="Projetos com React, TypeScript, Node.js e NestJS. UFABC e bootcamp Full Stack da Generation Brasil.">
   <meta property="og:image" content="https://bruzuppini.github.io/portfolio/assets/img/bruna.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bruna Zuppini | Desenvolvedora fullstack">
+  <meta name="twitter:image" content="https://bruzuppini.github.io/portfolio/assets/img/bruna.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bruna Zuppini Bacchiega","jobTitle":"Desenvolvedora fullstack","email":"mailto:brunazuppini@gmail.com","url":"https://bruzuppini.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Santo André","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://github.com/bruzuppini","https://www.linkedin.com/in/brunazuppini/"],"alumniOf":["Universidade Federal do ABC","Generation Brasil"]}</script>
   <script>(function(){var r=document.documentElement;r.classList.add("js");var t="dark";try{t=localStorage.getItem("tema")||"dark";}catch(e){}r.dataset.theme=t;if(matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("calm");})();</script>
   <title>Bruna Zuppini | Desenvolvedora fullstack</title>
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
@@ -29,7 +32,7 @@
         <a href="#trajetoria">Trajetória</a>
         <a href="#projetos">Projetos</a>
         <a href="#contato">Contato</a>
-        <a href="./assets/Curriculo-Bruna-Zuppini-Bacchiega.pdf" target="_blank" rel="noopener">Currículo</a>
+        <a href="https://drive.google.com/file/d/13ubZ3wvdzogV5_8rMwYcc7IOvsEllvwO/view?usp=sharing" target="_blank" rel="noopener">Currículo</a>
       </nav>
       <div class="tools">
         <button type="button" class="iconbtn" id="open-palette" aria-label="Abrir busca rápida">Buscar<kbd>Ctrl K</kbd></button>
@@ -40,34 +43,24 @@
 
   <main id="topo">
     <div class="hero-sec">
-      <canvas id="net" aria-hidden="true"></canvas>
+      <canvas id="grid" aria-hidden="true"></canvas>
       <div class="wrap hero">
         <div>
           <p class="status"><i aria-hidden="true"></i>Aberta a oportunidades</p>
           <h1><span class="w"><span class="wi">Bruna</span></span> <span class="w"><span class="wi"><em>Zuppini</em></span></span></h1>
           <p class="role">Desenvolvedora fullstack em Santo André, SP</p>
           <p class="lead">Desenvolvo aplicações web com React, TypeScript, Node.js e NestJS, do consumo de APIs no front-end à modelagem de dados no back-end. Concluí o bootcamp Full Stack da Generation Brasil em maio de 2026 e estudo na UFABC. Procuro minha primeira oportunidade como desenvolvedora.</p>
-          <p class="term" aria-hidden="true"><b>$</b><span class="typed" id="typed">front → React · TypeScript · Tailwind</span><i class="caret"></i></p>
           <div class="actions">
             <a class="btn primary" href="#contato">Falar comigo <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="btn ghost" href="./assets/Curriculo-Bruna-Zuppini-Bacchiega.pdf" target="_blank" rel="noopener">Ver currículo</a>
+            <a class="btn ghost" href="https://drive.google.com/file/d/13ubZ3wvdzogV5_8rMwYcc7IOvsEllvwO/view?usp=sharing" target="_blank" rel="noopener">Ver currículo</a>
           </div>
+          <dl class="meta"><div><dt>Interfaces</dt><dd>React e TypeScript</dd></div><div><dt>Back-end</dt><dd>Node.js e NestJS</dd></div><div><dt>Formação</dt><dd>UFABC · Generation Brasil</dd></div></dl>
         </div>
 
-        <div class="art" id="art">
-          <div class="glow" aria-hidden="true"></div>
-          <div class="layer base">
-            <div class="photo-wrap"><img class="photo" src="./assets/img/bruna.jpg" alt="Foto de Bruna Zuppini" width="340" height="425"></div>
-          </div>
-          <div class="layer chip-l c1" aria-hidden="true"><span class="chip" style="--c:#e9c46a"><i></i>React</span></div>
-          <div class="layer chip-l c2" aria-hidden="true"><span class="chip" style="--c:#ff7a5c"><i></i>TypeScript</span></div>
-          <div class="layer chip-l c3" aria-hidden="true"><span class="chip" style="--c:#9ab886"><i></i>NestJS</span></div>
-          <div class="layer badge" aria-hidden="true">
-            <div class="disc"></div>
-            <svg viewBox="0 0 140 140"><defs><path id="circ" d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0"/></defs><text><textPath href="#circ" textLength="328" lengthAdjust="spacing">FULLSTACK • REACT • NODE.JS • NESTJS • </textPath></text></svg>
-            <div class="core">&lt;/&gt;</div>
-          </div>
-        </div>
+        <figure class="art" id="art">
+          <div class="photo-wrap"><img class="photo" src="./assets/img/bruna.jpg" alt="Foto de Bruna Zuppini" width="360" height="450"></div>
+          <figcaption><span>Bruna Zuppini</span><span>Santo André, SP</span></figcaption>
+        </figure>
       </div>
     </div>
 
@@ -78,7 +71,7 @@
 
     <section class="block" id="sobre">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="eyebrow" data-scramble>01 / sobre</p><h2><span data-scramble>Sobre</span></h2></div>
+        <div class="sec-head reveal"><p class="eyebrow">01 / sobre</p><h2><span>Sobre</span></h2></div>
         <div class="content">
           <div class="stats">
             <div class="stat glow-card reveal"><span class="n" data-count="3">3</span><span class="l">projetos em equipe no ar</span></div>
@@ -102,7 +95,7 @@
 
     <section class="block" id="trajetoria">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="eyebrow" data-scramble>02 / trajetória</p><h2><span data-scramble>Trajetória</span></h2></div>
+        <div class="sec-head reveal"><p class="eyebrow">02 / trajetória</p><h2><span>Trajetória</span></h2></div>
         <ol class="timeline" id="timeline">
           <li class="reveal">
             <span class="when">2026 até hoje</span>
@@ -131,9 +124,9 @@
     <section class="block" id="projetos">
       <div class="wrap wide">
         <div class="head reveal sec-head">
-          <p class="eyebrow" data-scramble>03 / projetos</p>
-          <h2><span data-scramble>Projetos</span></h2>
-          <p class="sub-txt">Três aplicações completas feitas em equipe no bootcamp, todas no ar. Clique na tela para abrir o projeto, e veja o modelo de dados de cada um.</p>
+          <p class="eyebrow">03 / projetos</p>
+          <h2><span>Projetos</span></h2>
+          <p class="sub-txt">Três aplicações completas feitas em equipe no bootcamp, todas no ar. Clique na tela para abrir o projeto. Em cada um há o modelo de dados e um trecho do código.</p>
         </div>
         <div class="cases">
 
@@ -220,6 +213,29 @@
               <div class="er"><div class="ent"><h5>Usuario</h5><ul><li><b>PK</b><span>id</span></li><li><b class="none"></b><span>nome</span></li><li><b class="none"></b><span>peso</span></li><li><b class="none"></b><span>altura</span></li><li><b class="none"></b><span>IMC</span></li></ul></div><div class="rel" data-a="1" data-b="N" aria-hidden="true"></div><div class="ent"><h5>Treino</h5><ul><li><b>PK</b><span>id</span></li><li><b class="none"></b><span>nome</span></li><li><b class="none"></b><span>descricao</span></li><li><b>FK</b><span>usuario_id</span></li><li><b>FK</b><span>categoria_id</span></li></ul></div><div class="rel" data-a="N" data-b="1" aria-hidden="true"></div><div class="ent"><h5>CategoriaTreino</h5><ul><li><b>PK</b><span>id</span></li><li><b class="none"></b><span>nome</span></li><li><b class="none"></b><span>descricao</span></li></ul></div></div>
               <p class="note">Cada treino pertence a um usuário e a uma categoria de treino.</p>
             </details>
+                      <!-- TROCAR pelo código real do repositório -->
+            <details class="der">
+              <summary>Trecho de código</summary>
+              <div class="codebox"><div class="codebar"><span>Entidade Treino, NestJS com TypeORM</span><button type="button" class="copy">Copiar</button></div><pre><code data-hl>// treino.entity.ts
+@Entity({ name: 'tb_treinos' })
+export class Treino {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @IsNotEmpty()
+  @Column({ length: 100, nullable: false })
+  nome: string;
+
+  @Column({ length: 500 })
+  descricao: string;
+
+  @ManyToOne(() => Usuario, (usuario) => usuario.treinos, { onDelete: 'CASCADE' })
+  usuario: Usuario;
+
+  @ManyToOne(() => CategoriaTreino, (categoria) => categoria.treinos, { onDelete: 'CASCADE' })
+  categoria: CategoriaTreino;
+}</code></pre></div>
+            </details>
           </article>
 
           <article class="case reveal" id="vittalis" data-tone="lis">
@@ -249,6 +265,31 @@
               <div class="er"><div class="ent"><h5>Usuário</h5><ul><li><b>PK</b><span>id</span></li><li><b class="none"></b><span>nome</span></li><li><b class="none"></b><span>email</span></li><li><b class="none"></b><span>senha</span></li><li><b class="none"></b><span>foto</span></li><li><b class="none"></b><span>idade</span></li></ul></div><div class="rel" data-a="1" data-b="N" aria-hidden="true"></div><div class="ent"><h5>Apólice</h5><ul><li><b>PK</b><span>id</span></li><li><b class="none"></b><span>valorFinal</span></li><li><b class="none"></b><span>dataContratacao</span></li><li><b class="none"></b><span>status</span></li><li><b>FK</b><span>usuario_id</span></li><li><b>FK</b><span>plano_id</span></li></ul></div><div class="rel" data-a="N" data-b="1" aria-hidden="true"></div><div class="ent"><h5>Plano</h5><ul><li><b>PK</b><span>id</span></li><li><b class="none"></b><span>descricao</span></li><li><b class="none"></b><span>valorBase</span></li></ul></div></div>
               <p class="note">Um usuário tem várias apólices e um plano está em várias apólices. A apólice é a tabela central, com as duas chaves estrangeiras.</p>
             </details>
+                      <!-- TROCAR pelo código real do repositório -->
+            <details class="der">
+              <summary>Trecho de código</summary>
+              <div class="codebox"><div class="codebar"><span>Entidade Apólice, NestJS com TypeORM</span><button type="button" class="copy">Copiar</button></div><pre><code data-hl>// apolice.entity.ts
+@Entity({ name: 'tb_apolices' })
+export class Apolice {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  valorFinal: number;
+
+  @CreateDateColumn()
+  dataContratacao: Date;
+
+  @Column({ length: 20 })
+  status: string;
+
+  @ManyToOne(() => Usuario, (usuario) => usuario.apolices)
+  usuario: Usuario;
+
+  @ManyToOne(() => Plano, (plano) => plano.apolices)
+  plano: Plano;
+}</code></pre></div>
+            </details>
           </article>
 
           <div class="solo reveal" id="solo">
@@ -261,10 +302,48 @@
               </a>
               <a class="gcard glow-card" href="https://github.com/bruzuppini/portfolio" target="_blank" rel="noopener">
                 <div class="top"><h4>Este portfólio</h4><span class="go" aria-hidden="true">↗</span></div>
-                <p>Portfólio pessoal para apresentar projetos e habilidades técnicas, feito à mão com HTML, CSS e JavaScript puro: tema claro e escuro, busca rápida com Ctrl K, animações em canvas e formulário com validação.</p>
+                <p>Portfólio pessoal para apresentar projetos e habilidades técnicas, feito à mão com HTML, CSS e JavaScript puro: tema claro e escuro, busca rápida com Ctrl K, efeitos em canvas, tipografia variável e formulário com validação.</p>
                 <p class="stack">HTML · CSS · JavaScript</p>
               </a>
             </div>
+            <!-- TROCAR pelo código real do repositório -->
+            <details class="der">
+              <summary>Conta Bancária: trecho de código</summary>
+              <div class="codebox"><div class="codebar"><span>Conta Bancária, classe Conta (TypeScript)</span><button type="button" class="copy">Copiar</button></div><pre><code data-hl>// conta.ts
+export abstract class Conta {
+  constructor(private _numero: number, private _saldo: number) {}
+
+  get saldo(): number {
+    return this._saldo;
+  }
+
+  depositar(valor: number): void {
+    this._saldo += valor;
+  }
+
+  sacar(valor: number): boolean {
+    if (valor > this._saldo) {
+      console.log('Saldo insuficiente!');
+      return false;
+    }
+    this._saldo -= valor;
+    return true;
+  }
+}</code></pre></div>
+            </details>
+            <details class="der">
+              <summary>Este portfólio: trecho de código</summary>
+              <div class="codebox"><div class="codebar"><span>Este portfólio, efeito em JavaScript puro</span><button type="button" class="copy">Copiar</button></div><pre><code data-hl>// fx.js: botões magnéticos
+document.querySelectorAll('.btn').forEach((b) => {
+  b.addEventListener('pointermove', (e) => {
+    const r = b.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) / r.width;
+    const y = (e.clientY - r.top - r.height / 2) / r.height;
+    b.style.transform = `translate(${x * 10}px, ${y * 8}px)`;
+  });
+  b.addEventListener('pointerleave', () => (b.style.transform = ''));
+});</code></pre></div>
+            </details>
           </div>
 
           <p class="more">Os demais repositórios estão no <a href="https://github.com/bruzuppini" target="_blank" rel="noopener">GitHub</a>.</p>
@@ -274,15 +353,16 @@
 
     <section class="block" id="contato">
       <div class="wrap">
-        <div class="sec-head reveal"><p class="eyebrow" data-scramble>04 / contato</p><h2><span data-scramble>Contato</span></h2></div>
+        <div class="sec-head reveal"><p class="eyebrow">04 / contato</p><h2><span>Contato</span></h2></div>
         <div class="content">
           <p>Estou aberta a oportunidades. Para falar sobre uma vaga ou projeto, use o formulário ou me chame no <a href="https://www.linkedin.com/in/brunazuppini/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+          <a class="bigmail" href="mailto:brunazuppini@gmail.com" data-cursor="Escrever ↗"><span>brunazuppini</span><span>@gmail.com</span><i aria-hidden="true">↗</i></a>
           <div class="mail-row">
             <p>E-mail: <a href="mailto:brunazuppini@gmail.com">brunazuppini@gmail.com</a></p>
             <button type="button" class="copy" data-copy="brunazuppini@gmail.com">Copiar</button>
           </div>
           <div class="actions" style="margin-top:22px">
-            <a class="btn ghost" href="./assets/Curriculo-Bruna-Zuppini-Bacchiega.pdf" download>Baixar currículo (PDF)</a>
+            <a class="btn ghost" href="https://drive.google.com/uc?export=download&id=13ubZ3wvdzogV5_8rMwYcc7IOvsEllvwO">Baixar currículo (PDF)</a>
             <a class="btn ghost" href="https://www.linkedin.com/in/brunazuppini/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
           </div>
           <form id="formulario" action="https://formsubmit.co/3c88d9878c463a457eff1fa2203b68bf" method="POST" novalidate>
@@ -302,7 +382,7 @@
   <footer>
     <div class="wrap">
       <div>Bruna Zuppini, 2026. <a href="https://github.com/bruzuppini" target="_blank" rel="noopener">GitHub</a> e <a href="https://www.linkedin.com/in/brunazuppini/" target="_blank" rel="noopener">LinkedIn</a>.</div>
-      <div class="sig">feito à mão, sem frameworks · <a href="#topo">voltar ao topo ↑</a></div>
+      <div class="sig">HTML, CSS e JavaScript puro · <a href="#topo">voltar ao topo ↑</a></div>
     </div>
   </footer>
 
@@ -314,5 +394,6 @@
 
   <script src="./assets/js/fx.js"></script>
   <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/extra.js"></script>
 </body>
 </html>
