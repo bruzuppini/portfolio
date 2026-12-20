@@ -67,51 +67,15 @@
   }, { rootMargin: "-40% 0px -55% 0px" });
   Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
 
-  /* ---------- texto que "decodifica" (títulos) ---------- */
-  function scramble(el) {
-    var finalText = el.dataset.final || (el.dataset.final = el.textContent);
-    var h = el.closest("h2");
-    if (h) { h.setAttribute("aria-label", finalText); el.setAttribute("aria-hidden", "true"); }
-    if (FX.isCalm()) return;
-    var chars = "01{}<>/_+*#$%&=";
-    var n = finalText.length, frame = 0, total = 20;
-    (function tick() {
-      var out = "";
-      for (var i = 0; i < n; i++) {
-        var ch = finalText.charAt(i);
-        out += (ch === " " || i < (n * frame) / total) ? ch : chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      el.textContent = out;
-      if (frame++ < total) setTimeout(tick, 30); else el.textContent = finalText;
-    })();
-  }
-
   /* ---------- aparecer ao rolar (uma vez) ---------- */
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       e.target.classList.add("in");
-      e.target.querySelectorAll("[data-scramble]").forEach(scramble);
       io.unobserve(e.target);
     });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-  /* ---------- números que contam ---------- */
-  var counter = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var el = e.target, to = parseInt(el.dataset.count, 10), t0 = performance.now(), dur = 1300;
-      counter.unobserve(el);
-      if (FX.isCalm()) return;
-      (function frame(t) {
-        var p = Math.min((t - t0) / dur, 1);
-        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(frame); else el.textContent = to;
-      })(t0);
-    });
-  }, { threshold: 0.6 });
-  document.querySelectorAll("[data-count]").forEach(function (el) { counter.observe(el); });
 
   /* ---------- progresso de rolagem + linha da trajetória ---------- */
   var bar = document.getElementById("progress");
@@ -135,43 +99,18 @@
   addEventListener("resize", onScroll);
   onScroll();
 
-  /* ---------- inclinação 3D nas telas dos projetos ---------- */
-  if (FX.fine) {
+  /* ---------- inclinação leve nas telas dos projetos ---------- */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".frame").forEach(function (el) {
       el.addEventListener("mousemove", function (e) {
         if (FX.isCalm()) return;
         var r = el.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - 0.5;
         var y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = "perspective(900px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-4px)";
+        el.style.transform = "perspective(900px) rotateX(" + (-y * 3).toFixed(2) + "deg) rotateY(" + (x * 4).toFixed(2) + "deg) translateY(-4px)";
       });
       el.addEventListener("mouseleave", function () { el.style.transform = ""; });
     });
-  }
-
-  /* ---------- terminal que digita ---------- */
-  var typed = document.getElementById("typed");
-  if (typed) {
-    var lines = [
-      "front → React · TypeScript · Tailwind",
-      "back → Node.js · NestJS · TypeORM",
-      "dados → MySQL · APIs REST · Swagger",
-      "time → Git · GitHub · Scrum"
-    ];
-    var li = 0, ci = lines[0].length, phase = "hold";
-    (function loop() {
-      if (FX.isCalm()) { typed.textContent = lines[0]; setTimeout(loop, 1200); return; }
-      var cur = lines[li], wait;
-      if (phase === "hold") { phase = "delete"; wait = 2400; }
-      else if (phase === "delete") {
-        ci--; typed.textContent = cur.slice(0, ci); wait = 22;
-        if (ci <= 0) { phase = "type"; li = (li + 1) % lines.length; wait = 350; }
-      } else {
-        ci++; typed.textContent = cur.slice(0, ci); wait = 48;
-        if (ci >= cur.length) phase = "hold";
-      }
-      setTimeout(loop, wait);
-    })();
   }
 
   /* ---------- fitas de tecnologias (reagem à rolagem) ---------- */
@@ -260,9 +199,4 @@
   });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
 
-  /* recado para quem abre o console */
-  try {
-    console.log("%cOi! 👋 Curtiu o código?", "font:600 16px system-ui;color:#e9c46a");
-    console.log("Este portfólio é HTML, CSS e JavaScript puro. Vamos conversar: brunazuppini@gmail.com");
-  } catch (e) {}
 })();
